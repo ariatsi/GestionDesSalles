@@ -1,5 +1,4 @@
 class SalleService : IDao<Salle> {
-
     private val salles = mutableListOf<Salle>()
 
     override fun create(o: Salle): Boolean {
@@ -7,13 +6,14 @@ class SalleService : IDao<Salle> {
     }
 
     override fun update(o: Salle): Boolean {
-        for (s in salles) {
-            if (s.id == o.id) {
-                s.setCode(o.code)
-                s.setLibelle(o.libelle)
-                return true
-            }
+        val salle = findById(o.id)
+
+        if (salle != null) {
+            salle.setCode(o.code)
+            salle.setLibelle(o.libelle)
+            return true
         }
+
         return false
     }
 
@@ -21,11 +21,11 @@ class SalleService : IDao<Salle> {
         return salles.remove(o)
     }
 
-    override fun findAll(): List<Salle> {
-        return salles
-    }
-
     override fun findById(id: Int): Salle? {
         return salles.find { it.id == id }
+    }
+
+    override fun findAll(): List<Salle> {
+        return salles.toList()
     }
 }

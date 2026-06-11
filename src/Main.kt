@@ -1,37 +1,46 @@
-fun main() {
-    val ss = SalleService()
+fun afficherSalles(titre: String, salles: List<Salle>) {
+    println(titre)
 
-    ss.create(Salle("A", "Salle 1"))
-    ss.create(Salle("B", "Salle 2"))
-    ss.create(Salle("C", "Salle 3"))
-    ss.create(Salle("D", "Salle 4"))
-
-    println("La liste des salles :")
-    for (s in ss.findAll())
-        println("\t$s")
-
-    println("Supprimer la salle avec id = 1")
-    ss.delete(ss.findById(1)!!)
-
-    println("Modifier la salle avec id = 2")
-    val salle = ss.findById(2)
-
-    if (salle != null) {
-        println("\tSalle à modifier : $salle")
-
-        println("Donner le nouveau code :")
-        val newCode = readLine() ?: ""
-        salle.setCode(newCode)
-
-        println("Donner le nouveau libelle :")
-        val newLibelle = readLine() ?: ""
-        salle.setLibelle(newLibelle)
-
-        ss.update(salle)
+    if (salles.isEmpty()) {
+        println("Aucune salle enregistrée.")
+    } else {
+        for (salle in salles) {
+            println(" - $salle")
+        }
     }
 
-    println("La liste des salles après les mises à jour :")
-    for (s in ss.findAll())
-        println("\t$s")
+    println()
+}
 
+fun main() {
+    val salleService = SalleService()
+
+    // Création de plusieurs salles
+    salleService.create(Salle("A101", "Salle de cours 1"))
+    salleService.create(Salle("B202", "Salle informatique"))
+    salleService.create(Salle("C303", "Salle de réunion"))
+    salleService.create(Salle("D404", "Amphithéâtre"))
+
+    afficherSalles("Liste initiale des salles :", salleService.findAll())
+
+    // Suppression de la salle ayant l'id 1
+    val salleASupprimer = salleService.findById(1)
+    if (salleASupprimer != null) {
+        salleService.delete(salleASupprimer)
+        println("La salle avec l'id 1 a été supprimée.\n")
+    } else {
+        println("Aucune salle trouvée avec l'id 1.\n")
+    }
+
+    // Modification de la salle ayant l'id 2
+    val salleModifiee = Salle(2, "B205", "Salle Kotlin")
+    val modificationReussie = salleService.update(salleModifiee)
+
+    if (modificationReussie) {
+        println("La salle avec l'id 2 a été modifiée.\n")
+    } else {
+        println("Aucune salle trouvée avec l'id 2.\n")
+    }
+
+    afficherSalles("Liste des salles après suppression et modification :", salleService.findAll())
 }

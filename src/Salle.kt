@@ -1,18 +1,16 @@
 class Salle {
-
-    var id: Int
-        private set
+    val id: Int
     var code: String
         private set
     var libelle: String
         private set
 
     companion object {
-        private var comp = 0
+        private var compteur = 0
     }
 
     constructor(code: String, libelle: String) {
-        this.id = ++comp
+        this.id = ++compteur
         this.code = code
         this.libelle = libelle
     }
@@ -21,17 +19,25 @@ class Salle {
         this.id = id
         this.code = code
         this.libelle = libelle
+
+        if (id > compteur) {
+            compteur = id
+        }
     }
 
-    fun setCode(code: String) {
-        this.code = code
+    fun setCode(nouveauCode: String) {
+        if (nouveauCode.isNotBlank()) {
+            code = nouveauCode
+        }
     }
 
-    fun setLibelle(libelle: String) {
-        this.libelle = libelle
+    fun setLibelle(nouveauLibelle: String) {
+        if (nouveauLibelle.isNotBlank()) {
+            libelle = nouveauLibelle
+        }
     }
 
     override fun toString(): String {
-        return "$code $libelle"
+        return "Salle(id=$id, code='$code', libelle='$libelle')"
     }
 }
